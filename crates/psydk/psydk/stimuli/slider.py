@@ -1,5 +1,5 @@
 from psydk.visual.color import rgb
-from psydk.visual.geometry import px, cm, Shape
+from psydk.visual.geometry import px, cm, Shape, rectangle_rounded
 from psydk.visual.stimuli import BaseStimulus
 from psydk.visual.renderer import Brush, StrokeStyle
 
@@ -197,9 +197,9 @@ class SliderStimulus(BaseStimulus):
 
         def bar_shape(bar_length):
             if self.vertical:
-                return Shape.rectangle_rounded(px(bar_h), px(bar_length), x=px(bar_cross), y=px(start),
+                return rectangle_rounded(px(bar_h), px(bar_length), x=px(bar_cross), y=px(start),
                                                radius_x=bar_r, radius_y=bar_r)
-            return Shape.rectangle_rounded(px(bar_length), px(bar_h), x=px(start), y=px(bar_cross),
+            return rectangle_rounded(px(bar_length), px(bar_h), x=px(start), y=px(bar_cross),
                                            radius_x=bar_r, radius_y=bar_r)
 
         # bar (background)
