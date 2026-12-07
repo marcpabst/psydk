@@ -5,6 +5,7 @@ from .button import ButtonStimulus
 from .textbox import TextboxStimulus
 from .draggable import DraggableStimulus
 from .svg import SVGStimulus
+from .slider import SliderStimulus
 
 __all__ = [
     "FixationCrossStimulus",
@@ -13,5 +14,6 @@ __all__ = [
     "ButtonStimulus",
     "TextboxStimulus",
     "DraggableStimulus",
-    "SVGStimulus"
+    "SVGStimulus",
+    "SliderStimulus"
 ]

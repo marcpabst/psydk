@@ -399,6 +399,12 @@ impl Size {
         let window_state = window_state.as_ref().unwrap();
         self.eval(window_state.size, window_state.physical_screen)
     }
+
+    /// Evaluate the size in pixels using a window state snapshot (as passed to `draw` / `dispatch_event`).
+    #[pyo3(name = "to_px")]
+    fn py_to_px(&self, window_state: &WindowStateSnapshot) -> f32 {
+        self.eval(window_state.size, window_state.physical_screen)
+    }
 }
 
 impl SizeVector2D {
