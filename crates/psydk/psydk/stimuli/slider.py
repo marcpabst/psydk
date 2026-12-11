@@ -233,8 +233,8 @@ class SliderStimulus(BaseStimulus):
             elif self.click_status != "pressed":
                 self.click_status = "hovered" if self._on_knob(event.position) else "normal"
         elif kind == "mouse_button_press":
-            if self.contains_point(event.position, window_state):
-                self._touch_id = None
+            # a touch also emits a (synthetic) button press after touch_start; ignore it
+            if self._touch_id is None and self.contains_point(event.position, window_state):
                 self._begin_drag(event.position)
         elif kind == "mouse_button_release":
             if self.click_status == "pressed" and self._touch_id is None:
